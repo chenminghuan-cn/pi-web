@@ -30,7 +30,7 @@ pi is a terminal coding agent. `pi-web` serves a full chat front-end over HTTP +
 
 ## Features
 
-- **Workspace browser** — sessions grouped by project directory, DSH-style: collapsible workspace rows (folder → caret on hover, ⋯ / ＋ actions), one-line session rows with a relative timestamp that swaps for the ⋯ button on hover
+- **Workspace browser** — sessions grouped by project directory: collapsible workspace rows (folder → caret on hover, ⋯ / ＋ actions), one-line session rows with a relative timestamp that swaps for the ⋯ button on hover
 - **Branch a conversation** — fork a session at any message, keep exploring without losing the original
 - **Live streaming** — token-by-token over WebSocket, with tool calls and thinking blocks rendered inline
 - **Model + thinking level switching** — from the composer, no restart
@@ -129,6 +129,8 @@ from there:
 |---|---|---|
 | JSONL scan (pi's `SessionManager.listAll`) | 6.0 s | 2.0 s |
 | SQLite index | 6.0 s (one-time build) | **0.02 s** |
+
+These numbers are for the whole `/api/sessions` request, and the one-time build reads every file in full. [pi-session-index](https://github.com/chenminghuan-cn/pi-session-index) is a separate, smaller library that only reads the head of each file, which is why its numbers differ (188 ms first run, 8 ms warm).
 
 The JSONL files remain the source of truth — the DB is a disposable cache. Delete
 `pi-web.sqlite` at any time and it rebuilds itself. A cheap signature (file count +
